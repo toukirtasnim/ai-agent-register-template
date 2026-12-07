@@ -1,0 +1,9 @@
+# Project Lantern at Fernwood Home & Garden — All names, companies, dates and figures in this example are fictional, created only to show how the template works.
+Agent ID,System / tool,Permission,Scope / limits,Irreversible?,Approval required?,Approved by,Date approved
+A-01,Helpdesk inbox,Read,Read customer messages; drafts replies for a human to send,No,No,Amara Osei,2026-11-25
+A-02,Stock system,Read,Read stock levels; no changes,No,No,Jonas Lindqvist,2026-11-20
+A-03,Orders system,Read,Read order history to check a return,No,No,Sofia Marchetti,2026-11-25
+A-03,Refunds system,Execute,Process a refund only after Sofia Marchetti approves it,Yes,Yes,Sofia Marchetti,2026-11-25
+A-04,Stock system,Read,Read stock levels before changing a price,No,No,Daniel Reyes,2026-11-28
+A-04,Price system,Write,Change listed prices within the guardrails only,Yes,Yes,Daniel Reyes,2026-11-28
+A-05,Helpdesk inbox,Read,Read delivery questions; drafts replies for a human to send,No,No,Amara Osei,2026-11-18
