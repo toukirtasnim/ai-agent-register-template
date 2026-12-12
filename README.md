@@ -1,13 +1,20 @@
 # AI Agent Register Template
 
 Free AI agent register template in Excel (.xlsx) and Markdown — inventory every agent, name one owner, set autonomy tiers, log kill-switch tests — with a validator that fails loudly on ungoverned agents. No sign-up.
+[![tests](https://github.com/toukirtasnim/ai-agent-register-template/actions/workflows/test.yml/badge.svg)](https://github.com/toukirtasnim/ai-agent-register-template/actions/workflows/test.yml)
+
+![AI agent register dashboard with total, active, review-overdue and kill-switch-stale tiles](assets/ai-agent-register.svg)
+
+**Before:** agents nobody listed, owners nobody named, kill switches nobody tested.
+**After:** one Excel dashboard counts active, overdue and stale agents live — and the validator fails loudly on any agent with no owner, no kill switch, or a review past due.
+
 Every template ships with a worked fictional example — Project Lantern, the rollout of customer-service and stock agents at Fernwood Home & Garden — and the templates link to each other by Agent ID (A-01 to A-06), so the pack reads as one governed estate, not three unrelated files. Markdown and CSV ship as separate blank files; the workbook ships with the example filled in, and you clear it to start blank (see below).
 
 **An AI agent register is one list of every AI agent running in your team or organisation: what it does, who owns it, what it can touch, what it may do without asking, and how it is stopped.** If you cannot list your agents, you cannot govern them — and most organisations cannot. Only 18% maintain a current, complete inventory of their AI agents (IBM Institute for Business Value, 2026), while 82% have found at least one agent created without security or IT knowing (Cloud Security Alliance, January 2026 survey of 418 IT and security professionals).
 
 ## What you get
 
-- **A register that calculates.** `register.xlsx` has dropdowns for Autonomy tier, Status and Irreversible actions, and formulas for two flags — Review overdue and Kill-switch stale — plus a Summary sheet with counts by tier, by status, open review-overdue and open kill-switch-stale. Change a date and the flags update at once.
+- **A register that calculates.** `register.xlsx` opens on a **Dashboard** — live KPI tiles (total, Active/Paused/Retired, review overdue, kill-switch stale, irreversible actions, permission rows) and an agents-by-autonomy-tier chart — with dropdowns for Autonomy tier, Status and Irreversible actions, conditional formatting, formulas for Review overdue and Kill-switch stale flags, Approval check and Follow-up check columns on the companion sheets, an Instructions sheet, filters, frozen panes and print-ready layout. Change a date and the flags and dashboard update at once.
 - **Two companion templates on the same rollout.** A permission matrix (one row per agent × system: what each agent may do, where, and who approved it) and a kill-switch test log (one row per test: what was stopped, how fast, and what happened when a test failed). Every T2 / T3 agent has a permission-matrix row, and every Active agent's kill-switch test date matches the log's latest Pass entry — the validator checks both.
 - **Blank and example for every template.** The blank Markdown and CSV files are the files to use; for Excel, copy the workbook first, then clear the example rows (see below). The example shows how a finished one looks, with the same project, people and Agent IDs throughout.
 - **A 30-minute quarterly review** (`quarterly-review.md`) that keeps the register alive — the routine every template pack leaves out.
@@ -50,7 +57,7 @@ The four tiers, defined the same way in the register, the workbook's `How to use
 
 Use the blank Markdown or CSV file to start your own estate — or, in Excel, copy the workbook first, then clear the example rows. Read the example first to see how a finished one looks.
 
-- `register.xlsx` — the lead file. Sheets: `Register`, `Permission Matrix`, `Kill-Switch Log`, `Summary`, `How to use`. The `Register` sheet ships with the 6-agent Project Lantern example (A-01 to A-06, all four tiers). The blank `.md` and `.csv` carry the same 14 columns with no rows.
+- `register.xlsx` — the lead file. Sheets: `Dashboard`, `Register`, `Permission Matrix`, `Kill-Switch Log`, `Summary`, `How to use`, `Instructions`. The `Register` sheet ships with the 6-agent Project Lantern example (A-01 to A-06, all four tiers). The blank `.md` and `.csv` carry the same 14 columns with no rows.
 - `register.md` / `register.csv` — blank register, with a column guide and the four tiers. Start here if you do not use Excel. When you add your first Active agent, add the matching row to `kill-switch-log.csv` as well — same Agent ID, same test date, Result Pass — and, for a T2 / T3 agent, a row in `permission-matrix.csv` for each system it can act on. Without those rows the validator fails, even when the register row itself is correct.
 - `register-example.md` / `register-example.csv` — the completed example: 6 agents, A-01 to A-06. A-01 Lantern Helper (T1, Active, Amara Osei) drafts customer replies; A-03 Returns Processor (T2, Active, Sofia Marchetti) refunds only after human approval; A-04 Price Updater (T3, Active, Daniel Reyes) changes prices inside listed guardrails; A-05 Delivery Notifier (T1, Paused for the holiday freeze); A-06 Old Chatbot (T0, Retired, kept for history).
 - `permission-matrix.md` / `permission-matrix.csv` — blank permission matrix: one row per agent × system. Columns: Agent ID, System / tool, Permission (Read, Write, Execute or Send), Scope / limits, Irreversible?, Approval required?, Approved by, Date approved.
@@ -66,9 +73,9 @@ Use the blank Markdown or CSV file to start your own estate — or, in Excel, co
 
 ### Starting blank in Excel
 
-There is no separate blank `.xlsx`: the workbook ships pre-filled with the example. Before you clear anything, save a copy of the workbook as your working file and keep the downloaded file as the example. Then, in your copy, clear only the typed cells of the example rows — columns A to N of rows 2 to 7 — and leave the two formula columns, O (Review overdue) and P (Kill-switch stale), alone; do not delete the rows themselves. Do the same on the Permission Matrix and Kill-Switch Log sheets, clearing only the typed cells of the example rows — those two sheets have dropdowns but no formulas, so there is nothing else to preserve.
+There is no separate blank `.xlsx`: the workbook ships pre-filled with the example. Before you clear anything, save a copy of the workbook as your working file and keep the downloaded file as the example. Then, in your copy, clear only the typed cells of the example rows — columns A to N of rows 2 to 7 — and leave the two formula columns, O (Review overdue) and P (Kill-switch stale), alone; do not delete the rows themselves. Do the same on the Permission Matrix and Kill-Switch Log sheets, clearing only the typed cells of the example rows and leaving their check-column formulas (Approval check, Follow-up check) alone.
 
-Rows are pre-filled to row 100 on all three sheets: on the Register sheet the two formula columns and the dropdowns already cover rows 2 to 100, and on the other two sheets the dropdowns do. To add more rows, copy row 100 down and extend the Summary counts to cover the new rows. A blank register passes the validator — it checks what is there, it does not invent failures.
+Rows are pre-filled to row 100 on all three sheets: formula columns and dropdowns already cover rows 2 to 100 on each of them. To add more rows, copy row 100 down and extend the Summary counts to cover the new rows. A blank register passes the validator — it checks what is there, it does not invent failures.
 
 ## Quickstart — the 5-minute test
 
@@ -82,23 +89,20 @@ If nothing recalculates in step 2 or 3, the workbook has failed its own success 
 
 ## Install — validator only
 
-The templates need nothing installed. Only the validator needs Python 3 (standard library only, no packages, no virtual environment). Clone the repo and make the validator executable once:
+The templates need nothing installed. Only the validator needs Python 3 (standard library only, no packages, no virtual environment):
 
 ```bash
 git clone https://github.com/toukirtasnim/ai-agent-register-template.git
 cd ai-agent-register-template
-chmod +x register-check
+sh examples/demo.sh
 ```
-
-The `chmod +x` step matters: the upload that publishes this repo loses the executable bit on `register-check`, so a fresh clone will not run it until you do this. If you skip it, run the validator as `python3 register-check register.csv` instead — it works exactly the same way.
 
 ## Run the validator
 
 From the repo root, against the CSV twin (the `.xlsx` is for humans; the CSV is the machine source of truth):
 
 ```bash
-chmod +x register-check   # a fresh GitHub clone loses the executable bit; or run it as `python3 register-check …` instead
-./register-check --as-of 2026-12-06 register-example.csv
+python3 register-check --as-of 2026-12-06 register-example.csv
 ```
 
 Example output:
@@ -111,7 +115,7 @@ Retired agents are exempt from the review / kill-switch checks; Paused agents ar
 Exit code 0 means every check passed. Now run it against the deliberately broken demo register:
 
 ```bash
-./register-check --as-of 2026-12-06 examples/broken-register.csv
+python3 register-check --as-of 2026-12-06 examples/broken-register.csv
 ```
 
 Example output:
@@ -155,13 +159,17 @@ It prints `Demo OK: clean register passes, broken register fails loudly.` and ex
 ### Flags and exit codes
 
 ```
-./register-check register.csv [--json] [--as-of YYYY-MM-DD]
+python3 register-check register.csv [--json] [--as-of YYYY-MM-DD]
 ```
 
 - `--json` — machine-readable output: `{"verdict": "PASS", "file": "register-example.csv", "as_of": "2026-12-06", "failures": [], "checks_run": 11, "checks_skipped": []}`. Valid JSON on every run.
 - `--as-of YYYY-MM-DD` — the date "overdue" is judged against. Default: today. The example files use November 2026 dates, judged as of 2026-12-06 — so the quickstart pins `--as-of 2026-12-06` for the demo files. Your own register needs no flag: it is judged against today.
 - `--help` — the full usage, including the four tier definitions. `--version` — prints the version (`register-check 1.0.0`).
-- Exit code **0** = all checks pass. Exit code **1** = governance failures found. Exit code **2** = usage / input error (missing file, unparseable CSV, wrong headers, unknown flag, invalid `--as-of` date).
+| Exit code | Meaning |
+|---|---|
+| 0 | All checks pass |
+| 1 | Governance failures found, each named by Agent ID and row |
+| 2 | Usage / input error (missing file, unparseable CSV, wrong headers, unknown flag, invalid `--as-of` date) |
 
 ### The validator's own tests
 
@@ -191,6 +199,9 @@ Do this once a quarter, in order. The full routine is in `quarterly-review.md`.
 A register goes stale the week after it is written. The 90-day cycle is the pack's rule, not an industry standard — but a cycle nobody books is no cycle at all.
 
 ## FAQ
+
+**Is there a free AI agent register template in Excel?**
+Yes — this one. `register.xlsx` is free, MIT licensed, no sign-up, with a live Dashboard, tier/status dropdowns, overdue and stale flags, a permission matrix, a kill-switch log and a worked fictional example.
 
 **What is an AI agent register?**
 One list of every AI agent running in your team or organisation: what it does, who owns it, what it can touch, what it may do without asking, and how it is stopped. One row per agent, one named owner, one autonomy tier, one kill-switch method per row. No ownerless agents, no tierless agents, no unkillable agents.
@@ -234,18 +245,36 @@ No. It proves the register is governed; it is not part of using the templates. R
 **Can I use the templates for a client project?**
 Yes. The pack is MIT licensed. There is no paid version and nothing is held back — everything in the repo is the whole product.
 
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| Example agents show OVERDUE / STALE in the workbook | The workbook flags judge against today; the example dates are November 2026, so flags start appearing after 2027-02-18. Re-date the example or clear it and add your own agents. For the validator, pin `--as-of 2026-12-06` for the demo files. |
+| Validator says a check was skipped | `permission-matrix.csv` or `kill-switch-log.csv` is not beside the register CSV. Put the companion files in the same folder and both checks run. |
+| Flags do not update in Excel | You typed over a formula column (O/P on Register). Re-download the workbook and copy typed columns A–N across. |
+| Exit code 2 | Usage or input error: missing file, wrong headers, unknown flag, or a date that is not `YYYY-MM-DD`. The output names which. |
+| A Retired agent fails a freshness check | It should not — Retired agents are exempt. Check its Status cell says exactly `Retired` (use the dropdown). |
+
 ## What this pack does NOT do
 
 - No agent framework, no agent code, no MCP server, no runtime. This is a register for agents that already exist elsewhere. It does not run, build, or deploy an agent.
 - No policy-writing guide, no AI policy template, no risk assessment. This is a register, not a policy library.
 - No auto-discovery or scanning of agents. The validator checks a register a human filled in; it does not scan a network, cloud account, or codebase to find agents.
-- No dashboard, no web UI, no database, no Google Sheets / Notion / Jira integration. Files only: Markdown, CSV and `.xlsx`. No macros, no VBA.
+- No web dashboard, web UI or database, and no Google Sheets / Notion / Jira integration. The Excel Dashboard sheet is the reporting view. Files only: Markdown, CSV and `.xlsx`. No macros, no VBA.
 - No second example rollout and no industry variants. One fictional rollout, done properly, across all templates.
 - No gated content, no email capture, no "premium" version.
 
 ## How this differs from nearby templates
 
 Most templates stop at the spreadsheet. The closest thing out there is AI Policy Tracker v7 — a real spreadsheet-and-documents pack with a 13-column registry and a permission matrix — but you hand over your email for a link that expires in 7 days, there's no validator to check your register, and you can't fork it. EPC Group's is a bare CSV: no formulas, no dropdowns, no flags, no permission matrix, no review routine. This pack is the other half of the job: the register, plus a validator that checks it, a kill-switch log that proves the kill switches were actually tested, and a 30-minute review that keeps it current. Free, no email, fork it and use it.
+
+## More from this series
+
+- [RAID log template](https://github.com/toukirtasnim/raid-log-template) — risks, assumptions, issues and dependencies with a live RAG dashboard
+- [RACI matrix template](https://github.com/toukirtasnim/raci-matrix-template) — exactly one Accountable per task, checked by a validator
+- [Decision log template](https://github.com/toukirtasnim/decision-log-template) — decisions with options, rationale and review dates
+- [Stakeholder register template](https://github.com/toukirtasnim/stakeholder-register-template) — who to engage, how, and how often
+- [Cutover checklist validator](https://github.com/toukirtasnim/cutover-checklist-validator) — GO / CONDITIONAL / NO-GO verdict for your go-live plan
 
 ## License
 
